@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>語法點簡報製作提示詞生成器｜AI 華語教師備課助手</title>
+<style>
+:root{--ink:#263238;--muted:#66747a;--line:#dce4e5;--bg:#f4f7f6;--card:#fff;--accent:#286b68;--accent2:#e7f1ef;--warn:#fff7e7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;line-height:1.55}
+header{background:#fff;border-bottom:1px solid var(--line);padding:25px max(22px,calc((100% - 1180px)/2))}
+header .tag{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.08em}
+h1{font-size:25px;margin:5px 0 4px}header p{margin:0;color:var(--muted);font-size:14px}
+main{max-width:1180px;margin:24px auto;padding:0 18px 45px;display:grid;grid-template-columns:minmax(0,1fr) minmax(330px,.88fr);gap:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+h2{font-size:17px;margin:0 0 15px}h3{font-size:14px;margin:16px 0 8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin-bottom:12px}
+label{display:block;font-size:13px;font-weight:650;margin-bottom:5px}
+input,select,textarea{width:100%;border:1px solid #cbd6d7;border-radius:8px;padding:10px 11px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+textarea{min-height:82px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #b8d8d3;border-color:var(--accent)}
+.hint{font-size:12px;color:var(--muted);margin-top:4px}.checkrow{display:flex;flex-wrap:wrap;gap:8px}
+.check{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:13px;font-weight:500}
+.check input{width:auto;margin:0}.stage{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;background:#fcfdfd}
+.stagehead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.stagehead strong{font-size:14px}
+.stagegrid{display:grid;grid-template-columns:1fr 95px;gap:9px}.stage textarea{min-height:58px}
+button{border:0;border-radius:8px;padding:10px 14px;font:inherit;font-size:14px;font-weight:650;cursor:pointer}
+.primary{background:var(--accent);color:#fff}.secondary{background:var(--accent2);color:var(--accent)}.ghost{background:#f0f3f3;color:#445257}.danger{background:#fff0ee;color:#a33d32}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.output{min-height:420px;white-space:pre-wrap;font-family:inherit;line-height:1.65}
+.output[contenteditable="true"]{outline:1px dashed #9bbdb8;border-radius:8px;padding:12px;background:#fbfdfc}
+.sticky{position:sticky;top:16px;align-self:start}.notice{background:var(--warn);border-radius:9px;padding:10px 12px;font-size:12px;color:#765a21;margin-top:12px}
+.small{font-size:12px;color:var(--muted)}.empty{color:#849195}
+@media(max-width:850px){main{grid-template-columns:1fr}.sticky{position:static}}@media(max-width:560px){.grid2,.stagegrid{grid-template-columns:1fr}header{padding:20px}h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="tag">AI 華語教師備課助手 · TOOL 02</div>
+  <h1>語法點簡報製作提示詞生成器</h1>
+  <p>輸入語法教學需求，自動整理成可交給 AI 使用的簡報提示詞與逐頁教學規劃。</p>
+</header>
+<main>
+<section>
+  <div class="panel">
+    <h2>一、課程基本資料</h2>
+    <div class="grid2">
+      <div class="field"><label for="topic">語法點名稱 *</label><input id="topic" placeholder="例如：把字句、先……再……、雖然……但是……"></div>
+      <div class="field"><label for="level">學習程度</label><select id="level"><option>初級</option><option selected>中級</option><option>高級</option><option>混合程度</option></select></div>
+      <div class="field"><label for="minutes">課程時間（分鐘）</label><input id="minutes" type="number" min="10" max="180" value="50"></div>
+      <div class="field"><label for="pages">預計簡報頁數</label><input id="pages" type="number" min="5" max="40" value="12"></div>
+      <div class="field"><label for="context">教學情境／主題</label><input id="context" placeholder="例如：日常生活、交通、租屋"></div>
+      <div class="field"><label for="learners">學習者背景</label><input id="learners" placeholder="例如：成人華語學習者、多國籍班級"></div>
+    </div>
+    <div class="field"><label for="purpose">本次教學重點與目標</label><textarea id="purpose" placeholder="例如：理解語法形式與語意，能在生活情境中正確使用。"></textarea></div>
+  </div>
+
+  <div class="panel">
+    <h2>二、語法內容與教學判斷</h2>
+    <div class="field"><label for="meaning">語法意義／功能</label><textarea id="meaning" placeholder="簡述這個語法點表達的意思、使用情境；不確定可留白，請 AI 協助整理並標示需確認處。"></textarea></div>
+    <div class="field"><label for="structure">句型結構／形式</label><textarea id="structure" placeholder="例如：主語＋把＋受詞＋動詞＋結果補語。可列出常見形式或限制。"></textarea></div>
+    <div class="field"><label for="examples">例句（每行一個）</label><textarea id="examples" placeholder="請把作業寫完。&#10;我先洗澡，再做功課。"></textarea></div>
+    <div class="field"><label for="contrast">易混淆句型／常見錯誤</label><textarea id="contrast" placeholder="例如：與一般動詞句比較；學生可能出現的語序或搭配錯誤。"></textarea></div>
+    <div class="field"><label>希望使用的教學呈現方式</label>
+      <div class="checkrow" id="methods">
+        <label class="check"><input type="checkbox" value="情境圖片或情境短片" checked>情境圖片／短片</label>
+        <label class="check"><input type="checkbox" value="例句比較">例句比較</label>
+        <label class="check"><input type="checkbox" value="句型結構整理" checked>句型結構整理</label>
+        <label class="check"><input type="checkbox" value="教師引導提問" checked>教師引導提問</label>
+        <label class="check"><input type="checkbox" value="互動操練">互動操練</label>
+        <label class="check"><input type="checkbox" value="生活情境任務">生活情境任務</label>
+      </div>
+    </div>
+    <div class="field"><label for="prior">學生先備知識／程度差異</label><textarea id="prior" placeholder="例如：部分學生可能學過此句型，熟悉程度不一；需先用診斷題確認。"></textarea></div>
+  </div>
+
+  <div class="panel">
+    <h2>三、教學流程設定</h2>
+    <p class="small">可調整階段名稱、教學活動與時間，也可以新增或刪除階段。時間總和建議接近課程總時間。</p>
+    <div id="stages"></div>
+    <div class="actions"><button class="secondary" id="addStage">＋新增教學階段</button><button class="ghost" id="resetStages">恢復預設流程</button></div>
+  </div>
+  <div class="panel">
+    <h2>四、生成設定</h2>
+    <div class="field"><label for="mode">生成方式</label><select id="mode"><option value="完整生成">完整生成：直接產出教學簡報規劃</option><option value="互動修訂">互動修訂：先提出設計，再依教師回饋修改</option><option value="混合型" selected>混合型：先完整生成，並保留可修訂項目</option></select></div>
+    <div class="field"><label for="extra">其他要求（選填）</label><textarea id="extra" placeholder="例如：避免過多文字、每頁只呈現一個重點、使用繁體中文、適合投影。"></textarea></div>
+    <div class="actions"><button class="primary" id="generate">生成簡報提示詞與逐頁規劃</button><button class="ghost" id="clear">清空表單</button></div>
+    <div class="notice">本工具在瀏覽器本機整理提示詞，不會自行呼叫 ChatGPT 或其他 AI。請複製生成結果，貼到你使用的 AI 工具，進一步產生簡報。</div>
+  </div>
+</section>
+
+<aside class="sticky">
+  <div class="panel">
+    <h2>生成結果</h2>
+    <div class="small">可直接在下方編輯結果，再複製或下載 TXT。</div>
+    <div class="actions">
+      <button class="secondary" id="copy">複製全部</button>
+      <button class="secondary" id="download">下載 TXT</button>
+    </div>
+    <div id="output" class="output empty" contenteditable="true" spellcheck="false">填寫左側資料後，按「生成簡報提示詞與逐頁規劃」。生成後可直接編輯這裡的文字。</div>
+  </div>
+</aside>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const defaults=[
+ ["呈現／引導","以生活情境、圖片或例句引起注意；引導學生觀察語意與使用情境。",8],
+ ["語法理解與歸納","透過例句比較，引導學生理解語法形式、語意功能、使用條件與限制；教師再整理規則。",12],
+ ["操練","由辨識、選擇或排序等控制性練習開始，再逐步進入句型改寫與口頭造句。",12],
+ ["應用","設計貼近日常生活的溝通任務，讓學生在有意義的情境中使用目標語法。",12],
+ ["檢核與總結","以個人練習或簡短任務檢查學習成果，針對常見錯誤回饋並總結重點。",6]
+];
+function addStage(name="",desc="",mins=5){
+ const wrap=document.createElement("div");wrap.className="stage";
+ wrap.innerHTML=`<div class="stagehead"><strong>教學階段</strong><button type="button" class="danger remove">刪除</button></div>
+ <div class="field"><label>階段名稱</label><input class="sname" value="${esc(name)}"></div>
+ <div class="field"><label>活動內容與教學重點</label><textarea class="sdesc">${esc(desc)}</textarea></div>
+ <div class="stagegrid"><div class="small">此階段預計時間</div><input class="smins" type="number" min="1" max="180" value="${mins}" aria-label="階段時間（分鐘）"></div>`;
+ wrap.querySelector(".remove").onclick=()=>wrap.remove();$("stages").appendChild(wrap);
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function loadDefaults(){$("stages").innerHTML="";defaults.forEach(x=>addStage(...x));}
+loadDefaults();
+$("addStage").onclick=()=>addStage("新階段","請描述此階段的教學活動與學生任務。",5);
+$("resetStages").onclick=loadDefaults;
+function val(id){return $(id).value.trim()||"（未提供，請依教學需求合理規劃）";}
+function checked(){return [...$("methods").querySelectorAll("input:checked")].map(x=>x.value).join("、")||"由 AI 依語法特性建議";}
+function stages(){return [...$("stages").querySelectorAll(".stage")].map((x,i)=>({name:x.querySelector(".sname").value.trim()||`階段${i+1}`,desc:x.querySelector(".sdesc").value.trim(),mins:x.querySelector(".smins").value||"未設定"}));}
+function build(){
+ const topic=val("topic"),level=val("level"),minutes=val("minutes"),pages=val("pages");
+ const ss=stages(),sum=ss.reduce((a,s)=>a+Number(s.mins||0),0);
+ const examples=val("examples").split("\n").map(x=>x.trim()).filter(Boolean);
+ const prompt=`【AI 華語語法教學簡報製作任務】
+你是一位具備華語文教學、第二語言習得與教材設計專業的教師。請根據以下資料，設計一份可直接用於課堂、面向學生呈現的教學簡報。請使用繁體中文，內容正確、清楚、符合學習者程度。
+
+一、課程基本資料
+語法點：${topic}
+學習程度：${level}
+課程時間：${minutes} 分鐘
+預計簡報頁數：${pages} 頁（請盡量控制頁數；若內容不足，勿為湊頁數而重複）
+教學情境／主題：${val("context")}
+學習者背景：${val("learners")}
+教學目標：${val("purpose")}
+
+二、語法內容
+語法意義／功能：${val("meaning")}
+句型結構／形式：${val("structure")}
+教師提供的例句：
+${examples.length?examples.map((x,i)=>`${i+1}. ${x}`).join("\n"):"（未提供，請設計自然且符合程度的例句）"}
+易混淆句型／常見錯誤：${val("contrast")}
+先備知識與程度差異：${val("prior")}
+
+三、教學設計要求
+教學呈現方式：${checked()}
+生成模式：${val("mode")}
+請依照「呈現／引導 → 理解與歸納 → 操練 → 應用 → 檢核與總結」的教學邏輯安排，但可依語法點特性調整順序或合併階段。
+${ss.map((s,i)=>`${i+1}. ${s.name}（${s.mins}分鐘）：${s.desc}`).join("\n")}
+教師設定的階段時間合計：${sum} 分鐘；課程總時間：${minutes} 分鐘。請檢查時間是否合理，若不一致，提出調整建議，不可默默忽略。
+
+四、教學內容與品質要求
+1. 先確認語法點的核心語意、句型形式、使用條件、語用功能及限制；若教師提供的說明有疑義，請明確標示需查證，不要自行編造規則。
+2. 例句須自然、符合真實溝通情境，並符合指定程度。避免不自然或只有為了展示句型而拼湊的句子。
+3. 透過情境、圖片或例句比較，引導學生先觀察、思考，再由教師整理規則；不可只有規則講述。
+4. 清楚區分「語法形式」「語意功能」「使用情境」；若有語序、搭配或語意限制，需用容易理解的方式說明。
+5. 練習由易到難：理解辨識 → 控制性操練 → 句型產出 → 溝通應用。提供題目、作答方式與參考答案。
+6. 常見錯誤需提供錯誤例句、修正後句子及簡短原因；避免把可接受的變體誤判為錯誤。
+7. 應用活動需有明確情境、任務目標及學生實際使用語法的理由。
+8. 簡報內容以學生為對象，不要放入「教師說」「教師提醒」「教學備註」等教師講稿。必要的教師操作說明請另列於簡報之外。
+9. 每頁聚焦一個主要教學重點，文字精簡、字體適合投影，避免大段文字。
+10. 若使用圖片，描述清楚畫面人物、物件、動作與情境，圖片不得加入會改變例句語意的內容。
+
+五、請依序輸出
+A. 語法教學分析：核心意義、形式、使用條件、先備知識、易混淆點及可能的學習難點。
+B. 教學目標：列出可觀察、可評量的學習成果。
+C. 教學流程總表：階段、時間、教學目的、學生活動、檢核方式。
+D. 逐頁簡報內容：每頁列出頁碼、標題、學生看到的文字、例句／題目、建議圖片或版面。每頁內容可直接放入簡報。
+E. 練習題與答案：包含不同難度，答案及簡短解析清楚分開。
+F. 教學檢核：提供可用於課堂最後的個人檢核題及評量重點。
+G. 教師備註（簡報之外）：指出需教師確認的語法知識、時間分配問題或可調整之處。
+
+六、其他要求
+${val("extra")}
+請先確保語法知識正確，再進行簡報編排。不要只給簡報大綱，必須提供可直接使用的逐頁內容。`;
+ const slidePlan=ss.map((s,i)=>`【${i+1}. ${s.name}｜${s.mins}分鐘】\n教學重點：${s.desc}\n建議投影片：${s.name==="呈現／引導"?"情境導入、觀察問題、例句初步理解":s.name.includes("歸納")?"例句比較、句型結構、語意與使用條件":s.name==="操練"?"理解辨識題、語序或改錯練習、口頭造句":s.name==="應用"?"生活情境任務、學生產出、分享回饋":"個人檢核、答案回饋、重點整理"}`).join("\n\n");
+ return `【第一部分：可直接交給 AI 的完整提示詞】\n\n${prompt}\n\n\n【第二部分：逐階段簡報規劃草案】\n語法點：${topic}\n程度：${level}｜課程時間：${minutes} 分鐘｜頁數目標：${pages} 頁\n\n${slidePlan}\n\n【生成後教師檢查清單】\n□ 語法規則與例句是否正確、自然？\n□ 說明是否符合學生程度與先備知識？\n□ 是否先引導觀察，再整理規則？\n□ 練習是否由理解逐步進入產出與應用？\n□ 是否有答案、解析及學習檢核？\n□ 簡報是否面向學生，而非教師備課講稿？\n□ 頁數與時間是否符合課堂需求？`;
+}
+$("generate").onclick=()=>{
+ if(!$("topic").value.trim()){alert("請先填寫「語法點名稱」。");$("topic").focus();return;}
+ const out=build();$("output").textContent=out;$("output").classList.remove("empty");
+};
+$("copy").onclick=async()=>{
+ const text=$("output").innerText;
+ if($("output").classList.contains("empty")){alert("請先生成內容。");return;}
+ try{await navigator.clipboard.writeText(text);$("copy").textContent="已複製！";setTimeout(()=>$("copy").textContent="複製全部",1500);}
+ catch(e){const r=document.createRange();r.selectNodeContents($("output"));const s=getSelection();s.removeAllRanges();s.addRange(r);alert("已選取結果，請按 Ctrl+C 複製。");}
+};
+$("download").onclick=()=>{
+ if($("output").classList.contains("empty")){alert("請先生成內容。");return;}
+ const blob=new Blob(["\ufeff"+$("output").innerText],{type:"text/plain;charset=utf-8"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="語法點簡報提示詞.txt";a.click();URL.revokeObjectURL(a.href);
+};
+$("clear").onclick=()=>{
+ ["topic","context","learners","purpose","meaning","structure","examples","contrast","prior","extra"].forEach(id=>$(id).value="");
+ $("level").value="中級";$("minutes").value=50;$("pages").value=12;$("mode").value="混合型";
+ $("methods").querySelectorAll("input").forEach((x,i)=>x.checked=[0,2,3].includes(i));
+ loadDefaults();$("output").textContent="填寫左側資料後，按「生成簡報提示詞與逐頁規劃」。生成後可直接編輯這裡的文字。";$("output").classList.add("empty");
+};
+</script>
+</body>
+</html>

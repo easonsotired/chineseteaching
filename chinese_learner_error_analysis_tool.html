@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>工具08｜華語學習者偏誤分析與補救工具</title><style>
+:root{--ink:#263238;--muted:#66757c;--line:#dce4e7;--bg:#f5f8f8;--accent:#24645f;--soft:#eaf3f1;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Noto Sans TC",sans-serif}header{background:#fff;border-bottom:1px solid var(--line);padding:25px 20px}.wrap{max-width:1120px;margin:auto}h1{font-size:25px;margin:0 0 4px}header p{margin:0;color:var(--muted)}main{max-width:1120px;margin:22px auto;padding:0 18px 45px}.layout{display:grid;grid-template-columns:minmax(300px,.9fr) minmax(360px,1.1fr);gap:16px;align-items:start}.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px;margin-bottom:14px}h2{font-size:18px;margin:0 0 13px}label{display:block;font-size:13px;font-weight:650;margin:9px 0 5px}input,select,textarea{width:100%;border:1px solid #cbd6d9;border-radius:8px;padding:10px 11px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:76px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn{border:0;border-radius:8px;background:var(--accent);color:#fff;padding:10px 14px;font:inherit;font-weight:650;cursor:pointer}.btn.secondary{background:#edf2f2;color:var(--ink);border:1px solid var(--line)}.btn.outline{background:white;color:var(--accent);border:1px solid var(--accent)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.hint{font-size:12px;color:var(--muted);margin:5px 0}.output{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;min-height:430px;white-space:pre-wrap;overflow-wrap:anywhere}.output h2{font-size:21px;border-bottom:2px solid var(--ink);padding-bottom:8px}.empty{color:var(--muted);text-align:center;padding:45px 15px;border:1px dashed var(--line);border-radius:10px;white-space:normal}.notice{background:#f2f7f6;border-left:3px solid var(--accent);padding:10px 12px;border-radius:6px;font-size:13px;color:#43565a;margin:12px 0}@media(max-width:850px){.layout{grid-template-columns:1fr}}@media print{body{background:white}.no-print,header,.form-card{display:none!important}main{margin:0;padding:0;max-width:none}.layout{display:block}.output{border:0;padding:0;min-height:0}}
+</style></head><body><header><div class="wrap"><div style="color:var(--accent);font-weight:700;font-size:12px;letter-spacing:.08em">AI 華語教師備課助手｜TOOL 08</div><h1>華語學習者偏誤分析與補救工具</h1><p>整理學習者的口語或書面產出，協助教師分析偏誤、判斷可能原因並設計補救練習。</p></div></header><main><div class="layout"><section class="form-card"><div class="card"><h2>一、輸入學習者資料</h2><label>分析情境</label><select id="mode"><option>書面寫作</option><option>口語表達逐字稿</option><option>單句／作業訂正</option><option>課堂觀察紀錄</option></select><div class="grid"><div><label>華語程度</label><select id="level"><option>入門（A1）</option><option selected>初級（A2）</option><option>中級（B1）</option><option>中高級（B2）</option><option>高級（C1 以上）</option></select></div><div><label>學習者母語</label><input id="l1" placeholder="例如：越南語、英文；不清楚可留白"></div></div><label>學習者原始產出 *</label><textarea id="text" style="min-height:150px" placeholder="請貼上學生原句、短文或口語逐字稿。請保留原本錯誤，不要先自行修改。"></textarea><label>作業題目／原本想表達的意思</label><textarea id="intent" placeholder="提供題目或學生想表達的意思，有助於判斷語意與錯誤。"></textarea><label>已教過的詞彙／語法</label><textarea id="taught" placeholder="列出課堂已教內容，避免把尚未教過的內容直接判為錯誤。"></textarea><label>教師觀察／特別想確認的問題</label><textarea id="observation" placeholder="例如：常把時間放在錯誤位置；量詞使用不穩定；不確定是口誤還是語法問題。"></textarea><div class="actions"><button class="btn" id="generate">生成偏誤分析指令</button><button class="btn secondary" id="reset">清空重填</button></div><p class="hint">分析結果應作為教師判斷的參考；單一例句不足以確認學習者已形成固定偏誤。</p></div><div class="card"><h2>二、補救教學設定</h2><label>優先分析面向</label><select id="focus"><option>全面分析（詞彙、語法、語序、漢字、語用）</option><option>詞彙使用與搭配</option><option>語法形式與句型</option><option>語序與句子結構</option><option>漢字、錯別字與書寫</option><option>語用與情境適切性</option></select><label>補救練習數量</label><select id="count"><option>3 題</option><option selected>5 題</option><option>8 題</option><option>10 題</option></select><label>補救方式</label><select id="remedy"><option>由簡到難：辨識→修正→產出</option><option>對比例句與錯誤辨析</option><option>情境式口說練習</option><option>短文改寫與句型重組</option><option>漢字辨識與書寫練習</option><option>混合練習</option></select><label>分析報告呈現方式</label><select id="report"><option>教師詳細版（含分析依據）</option><option>精簡版（方便課堂訂正）</option><option>教師版＋學生易懂版</option></select></div></section><section><div class="card no-print"><h2>三、生成結果</h2><div class="actions" style="margin-top:0"><button class="btn secondary" id="copy">複製指令</button><button class="btn outline" id="download">下載 TXT</button><button class="btn outline" id="print">列印</button></div><p class="hint">複製指令後貼到生成式 AI，即可取得偏誤分析與補救教學建議。</p></div><div id="preview" class="output"><div class="empty">請貼上學習者的原始產出，再按「生成偏誤分析指令」。</div></div></section></div></main><script>let result='';function val(id){return document.getElementById(id).value.trim()}function clean(s){return s||'未指定，請依照程度與主題合理安排'}function copyText(){if(!result){alert('請先生成內容');return}navigator.clipboard.writeText(result).then(()=>alert('已複製到剪貼簿')).catch(()=>{let t=document.createElement('textarea');t.value=result;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();alert('已複製到剪貼簿')})}function downloadText(name){if(!result){alert('請先生成內容');return}let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([result],{type:'text/plain;charset=utf-8'}));a.download=name;a.click();URL.revokeObjectURL(a.href)}function show(){document.getElementById('preview').textContent=result}
+
+document.getElementById('generate').onclick=()=>{if(!val('text')){alert('請先輸入學習者的原始產出');return}result=`你是一位具備第二語言習得與華語教學專業的教師培訓顧問。請根據以下資料，協助分析華語學習者的語言產出，並設計可實際使用的補救教學。請保持審慎，不要把所有不自然的表達都直接判定為錯誤。
+
+【學習者資料】
+分析情境：${val('mode')}
+華語程度：${val('level')}
+母語背景：${clean(val('l1'))}
+原始產出（請完整保留）：
+${val('text')}
+
+作業題目／原意：${clean(val('intent'))}
+已教過的詞彙／語法：${clean(val('taught'))}
+教師觀察：${clean(val('observation'))}
+優先分析面向：${val('focus')}
+
+【請依序完成】
+一、整體觀察：簡述產出的溝通效果、主要優勢及最值得優先處理的問題。
+二、逐項偏誤分析：以表格呈現「學生原句／片段、建議修正版、偏誤類型、判斷理由、可能原因、是否影響理解」。沒有明確錯誤的部分請標示為可接受或需看語境，不要硬找錯誤。
+三、原因判斷：區分可能的母語遷移、過度概括、規則尚未掌握、詞彙搭配不足、語用或任務理解問題。若資料不足，明確標示推測，不可臆測母語影響。
+四、教學優先順序：挑出最值得先教的 1–3 個問題，說明原因；不要一次要求學生修正所有問題。
+五、補救教學設計：依「${val('remedy')}」設計活動，並提供教師引導語、學生任務及預期答案。
+六、補救練習：設計${val('count')}，題目由易到難，針對前述問題，不要只重複原句；附完整答案與簡短解析。
+七、追蹤建議：提供一個新的遷移情境或小任務，讓教師確認學生是否真正掌握，而非只記住訂正答案。
+
+【輸出格式】${val('report')}。使用繁體中文，說明清楚、具體，符合${val('level')}學習者程度。
+
+【重要原則】
+- 忠實保留學生原文，不可自行補造學生沒有寫出的錯誤。
+- 區分語法錯誤、用詞不自然、語境不合與可接受的變體。
+- 修正版需盡量保留學生原本想表達的意思。
+- 不要僅憑一次產出就診斷固定的學習偏誤。
+- 若缺少題目或語境而無法判斷，請列出需要補充的資訊。` ;show()};
+document.getElementById('reset').onclick=()=>{['text','intent','taught','observation','l1'].forEach(id=>document.getElementById(id).value='');document.getElementById('preview').innerHTML='<div class="empty">請貼上學習者的原始產出，再按「生成偏誤分析指令」。</div>';result=''};document.getElementById('copy').onclick=copyText;document.getElementById('download').onclick=()=>downloadText('華語學習者偏誤分析指令.txt');document.getElementById('print').onclick=()=>window.print();</script></body></html>

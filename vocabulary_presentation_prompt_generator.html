@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生詞簡報製作提示詞生成器</title>
+<style>
+:root{--ink:#233247;--muted:#68778a;--line:#e2e8f0;--paper:#f5f7fa;--blue:#315f91;--blue2:#eaf1f8;--white:#fff;--green:#26765c;--shadow:0 8px 28px rgba(31,49,71,.07)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.65}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.header-inner{max-width:1120px;margin:auto;padding:22px 24px;display:flex;align-items:center;gap:14px}
+.logo{width:44px;height:44px;border-radius:13px;background:var(--blue2);display:grid;place-items:center;color:var(--blue);font-size:23px}
+h1{font-size:22px;margin:0;letter-spacing:.02em}
+.subtitle{font-size:12px;color:var(--muted);margin-top:2px}
+main{max-width:1120px;margin:28px auto;padding:0 24px 48px}
+.intro{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:20px;box-shadow:var(--shadow)}
+.intro p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.pill{display:inline-block;background:#edf4f0;color:var(--green);padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700;margin-bottom:7px}
+.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);gap:20px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow);margin-bottom:18px}
+.panel h2{font-size:17px;margin:0 0 4px}
+.help{font-size:12px;color:var(--muted);margin:0 0 18px}
+.field{margin:0 0 15px}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+input,select,textarea{width:100%;border:1px solid #d7e0e9;border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;color:var(--ink);background:#fff;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#6e91b7;box-shadow:0 0 0 3px rgba(49,95,145,.1)}
+textarea{min-height:90px;resize:vertical}
+.small{font-size:11px;color:var(--muted);margin-top:5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.check{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:12px;cursor:pointer}
+.check input{width:auto;margin:0;accent-color:var(--blue)}
+.stage{display:grid;grid-template-columns:1fr 82px;gap:10px;align-items:end;padding:11px 0;border-bottom:1px solid #edf0f4}
+.stage:last-child{border:0}
+.stage label{margin-bottom:5px}
+.stage input{padding:8px 9px;font-size:13px}
+.stage .mins{font-size:11px;color:var(--muted);margin-bottom:4px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+button{border:0;border-radius:10px;padding:11px 16px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:.15s}
+button:hover{transform:translateY(-1px)}
+.primary{background:var(--blue);color:#fff;flex:1}
+.secondary{background:var(--blue2);color:var(--blue)}
+.ghost{background:#f1f4f7;color:#536274}
+.result-panel{position:sticky;top:16px}
+.tabs{display:flex;gap:6px;background:#f1f4f7;border-radius:10px;padding:4px;margin:15px 0}
+.tab{flex:1;background:transparent;color:var(--muted);padding:9px 8px}
+.tab.active{background:#fff;color:var(--blue);box-shadow:0 1px 5px #dce3ea}
+.result{border:1px solid var(--line);border-radius:12px;padding:14px;min-height:300px;max-height:570px;overflow:auto;background:#fcfdff;white-space:pre-wrap;font-size:13px}
+.result[contenteditable="true"]:focus{outline:2px solid #9bb5d0}
+.result.empty{display:grid;place-items:center;text-align:center;color:#93a0af;white-space:normal}
+.result h3{font-size:15px;margin:0 0 8px}
+.result .slide{border-bottom:1px solid var(--line);padding:0 0 13px;margin:0 0 13px}
+.result .slide:last-child{border:0}
+.result .slide strong{color:var(--blue)}
+.note{font-size:11px;color:var(--muted);margin-top:10px}
+.status{font-size:12px;color:var(--green);min-height:18px;margin-top:8px}
+footer{text-align:center;color:#8995a3;font-size:11px;padding:12px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.result-panel{position:static}.header-inner{padding:18px 16px}main{padding:0 14px 32px}.panel{padding:17px}.intro{padding:18px}}
+@media(max-width:480px){.two{grid-template-columns:1fr}.stage{grid-template-columns:1fr 72px}h1{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div class="header-inner">
+  <div class="logo">文</div>
+  <div><h1>生詞簡報製作提示詞生成器</h1><div class="subtitle">Vocabulary Presentation Prompt Generator</div></div>
+</div></header>
+<main>
+  <section class="intro">
+    <span class="pill">華語教師備課工具 01</span>
+    <h2 style="margin:0;font-size:19px">把生詞資料轉化為可執行的教學簡報規劃</h2>
+    <p>輸入課程條件與生詞，調整教學流程，即可產生完整 AI 簡報提示詞及逐頁教學內容。預設以初級 L2 華語學習者為對象。</p>
+  </section>
+  <div class="layout">
+    <div>
+      <section class="panel">
+        <h2>01｜課程基本資料</h2><p class="help">先設定這堂課的對象、主題與教學條件。</p>
+        <div class="field"><label for="topic">教學主題／單元名稱 *</label><input id="topic" placeholder="例如：日常生活、交通、在餐廳點餐"></div>
+        <div class="two">
+          <div class="field"><label for="level">學習程度</label><select id="level"><option>初級</option><option>中級</option><option>高級</option></select></div>
+          <div class="field"><label for="duration">總教學時間（分鐘）</label><input id="duration" type="number" min="10" max="240" value="50"></div>
+        </div>
+        <div class="field"><label for="learners">學習者背景</label><input id="learners" value="以華語為第二語言（L2）的成人學習者，可依實際班級調整"></div>
+        <div class="two">
+          <div class="field"><label for="context">教學情境</label><select id="context"><option>日常生活</option><option>校園生活</option><option>職場生活</option><option>旅遊與交通</option><option>購物與飲食</option><option>自訂情境</option></select></div>
+          <div class="field"><label for="slides">預計簡報頁數</label><input id="slides" type="number" min="5" max="40" value="12"></div>
+        </div>
+        <div class="field"><label for="customContext">補充情境（選填）</label><input id="customContext" placeholder="例如：學生第一次到台灣夜市買東西"></div>
+      </section>
+
+      <section class="panel">
+        <h2>02｜生詞資料</h2><p class="help">每行輸入一個生詞。可用「生詞｜詞性｜例句｜補充說明」格式；不確定的欄位可以留白。</p>
+        <div class="field"><label for="vocab">生詞清單 *</label><textarea id="vocab" style="min-height:180px" placeholder="例如：&#10;車站｜名詞｜我在車站等朋友。｜交通地點&#10;方便｜形容詞｜這裡交通很方便。｜描述便利程度&#10;預約｜動詞｜我想預約明天的時間。｜事先安排"></textarea>
+          <div class="small">建議一次輸入 5～15 個生詞。格式：生詞｜詞性｜例句｜補充說明。</div>
+        </div>
+        <div class="field"><label for="vocabNotes">生詞教學特別要求（選填）</label><textarea id="vocabNotes" placeholder="例如：請特別說明近義詞差異、常見搭配詞或容易混淆的用法。"></textarea></div>
+      </section>
+
+      <section class="panel">
+        <h2>03｜教學目標與教學重點</h2><p class="help">可保留預設目標，也能依課程需求修改。</p>
+        <div class="field"><label for="goals">預期學習目標</label><textarea id="goals">1. 學生能理解本課生詞的基本詞義。
+2. 學生能辨識生詞的詞性及常見搭配。
+3. 學生能在生活情境中正確使用生詞造句。
+4. 學生能運用本課生詞完成簡單溝通任務。</textarea></div>
+        <div class="field"><label>簡報呈現方式</label>
+          <div class="chips">
+            <label class="check"><input type="checkbox" name="style" value="生活情境圖片" checked>生活情境圖片</label>
+            <label class="check"><input type="checkbox" name="style" value="簡潔例句" checked>簡潔例句</label>
+            <label class="check"><input type="checkbox" name="style" value="詞語搭配" checked>詞語搭配</label>
+            <label class="check"><input type="checkbox" name="style" value="互動練習" checked>互動練習</label>
+            <label class="check"><input type="checkbox" name="style" value="文化補充">文化補充</label>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>04｜教師自訂教學流程</h2><p class="help">可修改階段名稱與時間。勾選要使用的階段，系統會依照順序規劃投影片。</p>
+        <div id="stages">
+          <div class="stage"><div><label><input type="checkbox" class="stage-on" checked style="width:auto"> 暖身與引起動機</label><input class="stage-desc" value="以圖片、問題或生活情境引出本課主題"></div><div><div class="mins">分鐘</div><input class="stage-time" type="number" min="0" value="5"></div></div>
+          <div class="stage"><div><label><input type="checkbox" class="stage-on" checked style="width:auto"> 生詞呈現</label><input class="stage-desc" value="呈現生詞、詞義、詞性、發音與例句"></div><div><div class="mins">分鐘</div><input class="stage-time" type="number" min="0" value="20"></div></div>
+          <div class="stage"><div><label><input type="checkbox" class="stage-on" checked style="width:auto"> 理解與辨識</label><input class="stage-desc" value="透過圖片配對、情境選擇或語意辨識確認理解"></div><div><div class="mins">分鐘</div><input class="stage-time" type="number" min="0" value="10"></div></div>
+          <div class="stage"><div><div><label><input type="checkbox" class="stage-on" checked style="width:auto"> 操練與應用</label></div><input class="stage-desc" value="透過造句、問答、角色扮演或生活任務練習"></div><div><div class="mins">分鐘</div><input class="stage-time" type="number" min="0" value="10"></div></div>
+          <div class="stage"><div><label><input type="checkbox" class="stage-on" checked style="width:auto"> 複習與評量</label><input class="stage-desc" value="透過小測驗、口頭表達及學習檢核確認成果"></div><div><div class="mins">分鐘</div><input class="stage-time" type="number" min="0" value="5"></div></div>
+        </div>
+        <div class="actions"><button class="secondary" type="button" id="addStage">＋新增教學階段</button><button class="ghost" type="button" id="resetStages">恢復預設流程</button></div>
+        <div class="small" id="timeCheck">目前階段時間合計：50 分鐘</div>
+      </section>
+      <section class="panel">
+        <h2>05｜其他製作要求</h2><p class="help">補充簡報的版面、語言及教師使用需求。</p>
+        <div class="field"><label for="design">視覺與版面要求</label><textarea id="design">版面簡潔、字體清楚、每頁重點明確。圖片需符合生詞語意，避免過度裝飾及資訊過載。適合投影與初級華語學習者閱讀。</textarea></div>
+        <div class="field"><label for="other">其他要求（選填）</label><textarea id="other" placeholder="例如：繁體中文、漢語拼音需標示聲調、每個生詞至少一個例句。"></textarea></div>
+      </section>
+      <div class="actions" style="margin-bottom:20px">
+        <button class="primary" type="button" id="generate">生成簡報提示詞與逐頁內容</button>
+        <button class="ghost" type="button" id="clear">清空資料</button>
+      </div>
+    </div>
+
+    <div class="result-panel">
+      <section class="panel">
+        <h2>生成結果</h2><p class="help">生成後可切換檢視，並直接編輯內容。</p>
+        <div class="tabs">
+          <button class="tab active" data-tab="prompt" type="button">完整提示詞</button>
+          <button class="tab" data-tab="slides" type="button">逐頁教學內容</button>
+        </div>
+        <div id="promptResult" class="result empty">完成左側資料填寫後，按下「生成簡報提示詞與逐頁內容」。</div>
+        <div id="slidesResult" class="result" style="display:none" contenteditable="true"></div>
+        <div class="actions">
+          <button class="secondary" id="copy" type="button">複製目前內容</button>
+          <button class="secondary" id="download" type="button">下載 TXT</button>
+        </div>
+        <div class="status" id="status" aria-live="polite"></div>
+        <div class="note">提示：逐頁內容可直接在右側編輯。完整提示詞可複製至 AI 工具，進一步產生完整簡報。</div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer>AI 華語教師備課助手｜工具 01・生詞簡報製作提示詞生成器</footer>
+<script>
+const $=id=>document.getElementById(id);
+let currentTab='prompt', promptText='', slidesText='';
+const defaults=[
+['暖身與引起動機','以圖片、問題或生活情境引出本課主題',5],
+['生詞呈現','呈現生詞、詞義、詞性、發音與例句',20],
+['理解與辨識','透過圖片配對、情境選擇或語意辨識確認理解',10],
+['操練與應用','透過造句、問答、角色扮演或生活任務練習',10],
+['複習與評量','透過小測驗、口頭表達及學習檢核確認成果',5]
+];
+function addStage(name='自訂教學階段',desc='請輸入此階段的教學活動',time=5){
+ const row=document.createElement('div');row.className='stage';
+ row.innerHTML=`<div><label><input type="checkbox" class="stage-on" checked style="width:auto"> <span class="stage-name"></span></label><input class="stage-desc"></div><div><div class="mins">分鐘</div><input class="stage-time" type="number" min="0"></div>`;
+ row.querySelector('.stage-name').textContent=name;row.querySelector('.stage-desc').value=desc;row.querySelector('.stage-time').value=time;
+ $('stages').appendChild(row);row.querySelectorAll('input').forEach(x=>x.addEventListener('input',updateTime));
+}
+function updateTime(){
+ const sum=[...document.querySelectorAll('.stage')].filter(r=>r.querySelector('.stage-on').checked).reduce((a,r)=>a+(Number(r.querySelector('.stage-time').value)||0),0);
+ $('timeCheck').textContent=`目前勾選階段時間合計：${sum} 分鐘（課程總時間：${$('duration').value||0} 分鐘）`+(sum!==Number($('duration').value)?'｜請檢查時間配置。':'｜時間配置相符。');
+}
+$('addStage').onclick=()=>addStage();
+$('resetStages').onclick=()=>{$('stages').innerHTML='';defaults.forEach(s=>addStage(...s));updateTime()};
+$('stages').addEventListener('input',updateTime);$('duration').addEventListener('input',updateTime);
+function parseVocab(raw){
+ return raw.split(/\n/).map(x=>x.trim()).filter(Boolean).map(line=>{
+  const p=line.split(/[｜|]/).map(x=>x.trim());
+  return {word:p[0]||'',pos:p[1]||'（請依語境判斷）',example:p[2]||'（請設計符合程度的自然例句）',note:p[3]||''};
+ });
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function generate(){
+ const topic=$('topic').value.trim(), vocab=parseVocab($('vocab').value);
+ if(!topic){alert('請先填寫教學主題／單元名稱。');$('topic').focus();return}
+ if(!vocab.length){alert('請至少輸入一個生詞。');$('vocab').focus();return}
+ const stages=[...document.querySelectorAll('.stage')].filter(r=>r.querySelector('.stage-on').checked).map(r=>({name:r.querySelector('.stage-name').textContent.trim(),desc:r.querySelector('.stage-desc').value.trim(),time:Number(r.querySelector('.stage-time').value)||0}));
+ if(!stages.length){alert('請至少選擇一個教學階段。');return}
+ const total=Number($('duration').value)||50, sum=stages.reduce((a,s)=>a+s.time,0);
+ const styles=[...document.querySelectorAll('input[name="style"]:checked')].map(x=>x.value);
+ const level=$('level').value, context=$('context').value, custom=$('customContext').value.trim();
+ const goals=$('goals').value.trim(), learner=$('learners').value.trim(), count=Math.max(5,Math.min(40,Number($('slides').value)||12));
+ const vocabList=vocab.map((v,i)=>`${i+1}. ${v.word}｜詞性：${v.pos}｜例句：${v.example}${v.note?'｜補充：'+v.note:''}`).join('\n');
+ const stageList=stages.map((s,i)=>`${i+1}. ${s.name}（${s.time} 分鐘）：${s.desc}`).join('\n');
+ promptText=`【角色設定】\n你是一位具有華語教學專業知識的教師與教材設計者，熟悉第二語言習得、初級華語教學及溝通式教學法。請依照以下條件，設計一份教師可以直接用於課堂的生詞教學簡報。\n\n【課程基本資料】\n教學主題：${topic}\n學習程度：${level}（初級為主要設計基準）\n學習者：${learner}\n教學時間：${total} 分鐘\n教學情境：${context}${custom?'；補充情境：'+custom:''}\n預計簡報頁數：約 ${count} 頁\n\n【生詞清單】\n${vocabList}\n\n【學習目標】\n${goals}\n\n【教學流程】\n${stageList}\n目前勾選階段時間合計：${sum} 分鐘；課程總時間：${total} 分鐘。${sum!==total?'請協助教師檢查並合理調整時間配置。':'時間配置相符。'}\n\n【簡報呈現方式】\n${styles.length?styles.join('、'):'請依照教學內容選擇合適方式'}\n\n【視覺與版面要求】\n${$('design').value.trim()}\n\n【生詞教學特別要求】\n${$('vocabNotes').value.trim()||'請補充適合此程度的常見搭配、使用情境及必要的語用提醒。'}\n\n【其他要求】\n${$('other').value.trim()||'請使用繁體中文；例句自然、正確且符合學習者程度。'}\n\n【生成任務與品質要求】\n一、先檢查生詞的詞義、詞性及例句是否自然；若資料不足，請標示需要教師確認之處，不可自行捏造不確定的詞義。\n二、依照教學目標及教學流程安排簡報，產出約 ${count} 頁逐頁內容。每頁請提供：頁碼、標題、學生看到的文字、圖片或版面建議、教師引導方式／活動指示，以及預期學生反應或學習成果。\n三、生詞教學應兼顧詞義理解、形式與發音、常見搭配、語境使用及實際運用，不要只列出詞語與字典解釋。\n四、例句應短而自然，避免不必要的複雜語法；同一生詞的例句需能清楚呈現其用法。初級學習者不熟悉的詞語應適度控制。\n五、練習題須附正確答案或可接受答案示例；口說活動須提供明確任務及示範。\n六、每頁資訊量適中，避免整段文字堆疊；圖片必須有助於理解詞義，不可只是裝飾。\n七、最後提供教學時間總表、學習目標檢核及教師課後可調整的建議。\n八、請先輸出逐頁簡報內容，再提供簡報整體設計建議。內容必須可供教師檢查與修改，不可只給空泛大綱。`;
+ const slideLines=[];
+ let n=1;
+ slideLines.push(`生詞教學簡報｜${topic}\n程度：${level}｜總時間：${total} 分鐘｜預計頁數：約 ${count} 頁\n`);
+ slideLines.push(`第 ${n++} 頁｜課程主題\n學生看到的內容：${topic}\n教學設計：以本課生活情境或主題圖片呈現課程情境，讓學生預測今天會學到哪些詞語。\n教師引導：請學生觀察圖片並回答簡單問題。`);
+ slideLines.push(`第 ${n++} 頁｜學習目標\n學生看到的內容：${goals}\n教學設計：用簡短、學生能理解的語句呈現本課學習目標。\n教師引導：說明完成本課後，學生能理解及使用哪些生詞。`);
+ stages.forEach((s,idx)=>{
+  const relevant=idx===0?'以主題圖片、生活問題或經驗分享引起動機。':idx===1?'分批呈現生詞；每個詞包含詞語、詞性、簡明詞義、發音提示、例句及必要搭配。':idx===2?'設計圖片配對、詞義選擇、情境判斷或聽辨活動，確認學生理解。':idx===3?'設計個人造句、兩人問答、資訊交換或角色扮演，讓學生在情境中使用生詞。':'安排快速複習、小測驗或口頭任務，檢查學生能否理解並運用生詞。';
+  slideLines.push(`第 ${n++} 頁｜${s.name}\n時間：${s.time} 分鐘\n學生看到的內容：${s.desc}\n教學設計：${relevant}\n教師引導：依學生反應調整速度，必要時提供圖片、動作或例句提示。`);
+ });
+ vocab.forEach((v,i)=>{
+  slideLines.push(`第 ${n++} 頁｜生詞：${v.word}\n詞性：${v.pos}\n詞義：請依課程教材及語境確認後，以初級學習者能理解的語言解釋。\n例句：${v.example}\n補充：${v.note||'請補充一至兩個常見搭配或使用情境。'}\n圖片建議：選擇能直接呈現詞義的生活情境圖片。\n教師引導：先讓學生觀察或猜測，再確認詞義，最後請學生模仿例句。`);
+ });
+ slideLines.push(`第 ${n++} 頁｜綜合練習\n學生看到的內容：請學生選用本課生詞完成情境句子或兩人對話。\n教學設計：至少設計三題由易到難的練習，並附答案或示範答案。\n教師引導：先示範一題，再讓學生獨立或兩人完成。`);
+ slideLines.push(`第 ${n++} 頁｜課程複習與學習檢核\n學生看到的內容：回顧本課重要生詞，完成簡短口頭或書面檢核。\n教學設計：檢查學生是否能辨識詞義、理解例句並在新情境中使用生詞。\n教師引導：針對常見錯誤給予簡短回饋，並整理課後複習重點。`);
+ slidesText=slideLines.join('\n\n'+'—'.repeat(28)+'\n\n');
+ $('promptResult').classList.remove('empty');$('promptResult').textContent=promptText;
+ $('slidesResult').innerHTML=slidesText.split('\n').map(line=>line.startsWith('第 ')?`<h3>${esc(line)}</h3>`:line.startsWith('—')?'<hr>':`<div>${esc(line)}</div>`).join('');
+ $('status').textContent=`已生成提示詞及 ${slideLines.length} 個逐頁規劃區塊。你可以直接編輯逐頁內容。`;
+ switchTab('prompt');updateTime();
+}
+function switchTab(tab){
+ currentTab=tab;
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+ $('promptResult').style.display=tab==='prompt'?'block':'none';
+ $('slidesResult').style.display=tab==='slides'?'block':'none';
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+$('generate').onclick=generate;
+function currentText(){return currentTab==='prompt'?promptText:$('slidesResult').innerText||slidesText}
+$('copy').onclick=async()=>{const t=currentText();if(!t){$('status').textContent='請先生成內容。';return}try{await navigator.clipboard.writeText(t);$('status').textContent='已複製目前顯示的內容。'}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();$('status').textContent='已複製目前顯示的內容。'}};
+$('download').onclick=()=>{const t=currentText();if(!t){$('status').textContent='請先生成內容。';return}const blob=new Blob([t],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=currentTab==='prompt'?'生詞簡報完整提示詞.txt':'生詞簡報逐頁教學內容.txt';a.click();URL.revokeObjectURL(url);$('status').textContent='TXT 檔案已開始下載。'};
+$('clear').onclick=()=>{if(!confirm('確定要清空所有輸入及生成結果嗎？'))return;document.querySelectorAll('input:not([type=checkbox]),textarea').forEach(x=>{if(x.id==='duration')x.value=50;else if(x.id==='slides')x.value=12;else x.value=''});$('learners').value='以華語為第二語言（L2）的成人學習者，可依實際班級調整';$('goals').value='1. 學生能理解本課生詞的基本詞義。\\n2. 學生能辨識生詞的詞性及常見搭配。\\n3. 學生能在生活情境中正確使用生詞造句。\\n4. 學生能運用本課生詞完成簡單溝通任務。';$('design').value='版面簡潔、字體清楚、每頁重點明確。圖片需符合生詞語意，避免過度裝飾及資訊過載。適合投影與初級華語學習者閱讀。';$('stages').innerHTML='';defaults.forEach(s=>addStage(...s));promptText='';slidesText='';$('promptResult').textContent='完成左側資料填寫後，按下「生成簡報提示詞與逐頁內容」。';$('promptResult').classList.add('empty');$('slidesResult').innerHTML='';$('status').textContent='資料已清空。';switchTab('prompt')};
+updateTime();
+</script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>華語教材比對資料庫</title>
+<style>
+:root{--ink:#263238;--muted:#68757c;--line:#dce3e6;--bg:#f5f7f8;--panel:#fff;--accent:#315f70;--soft:#eaf1f3;--warn:#fff6df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,"Noto Sans TC",sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:26px max(20px,calc((100% - 1120px)/2))}
+h1{font-size:25px;margin:0 0 4px}header p{margin:0;color:var(--muted)}
+main{max-width:1120px;margin:24px auto;padding:0 18px 50px;display:grid;gap:18px}
+.notice{background:var(--warn);border:1px solid #ead9a8;border-radius:10px;padding:12px 15px;color:#66552c}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 15px;cursor:pointer;color:var(--ink)}.tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:20px;box-shadow:0 2px 8px #20304008}
+h2{font-size:19px;margin:0 0 14px}h3{font-size:16px;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:block;font-weight:600;font-size:13px;margin-bottom:5px}input,select,textarea{width:100%;border:1px solid #cbd5da;border-radius:8px;padding:10px 11px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:76px;resize:vertical}
+.full{grid-column:1/-1}.help{font-size:12px;color:var(--muted);margin-top:4px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+button{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:8px;padding:9px 13px;font:inherit;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}button.danger{color:#a33;border-color:#e6caca}
+button:focus,input:focus,textarea:focus,select:focus{outline:2px solid #8eb5c4;outline-offset:1px}
+.hidden{display:none!important}.muted{color:var(--muted)}.toolbar{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.toolbar>div{flex:1;min-width:190px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.stat{background:var(--soft);padding:12px;border-radius:10px}.stat strong{display:block;font-size:23px}
+.record{border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:10px;background:#fff}.record-top{display:flex;justify-content:space-between;gap:10px;align-items:start}.tag{font-size:12px;background:var(--soft);padding:3px 8px;border-radius:20px;display:inline-block;margin:2px 4px 2px 0}
+.record p{margin:5px 0}.record-actions{display:flex;gap:6px;flex-wrap:wrap}
+.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed #cbd5da;border-radius:10px}
+#report{white-space:pre-wrap;background:#f7f9fa;border:1px solid var(--line);border-radius:9px;padding:15px;min-height:120px}
+small{color:var(--muted)}
+@media(max-width:680px){.grid,.cards{grid-template-columns:1fr}.full{grid-column:auto}header{padding:20px}.panel{padding:15px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>華語教材比對資料庫</h1>
+  <p>自行建立教材資料，依生詞、語法點、句型與課次搜尋及比較</p>
+</header>
+<main>
+  <div class="notice"><strong>資料使用說明：</strong>本工具不會自動連線搜尋教材，也不會預設教材課次。請教師輸入或匯入已查證的教材資料；資料只保存在目前瀏覽器中。建議記錄版本、頁碼及來源，方便日後核對。</div>
+  <div class="tabs">
+    <button class="tab active" data-tab="add">新增教材資料</button>
+    <button class="tab" data-tab="search">查詢與比對</button>
+    <button class="tab" data-tab="manage">資料管理</button>
+  </div>
+
+  <section id="add" class="panel">
+    <h2 id="formTitle">新增一筆教材資料</h2>
+    <form id="entryForm">
+      <div class="grid">
+        <div><label for="book">教材名稱 *</label><input id="book" required placeholder="例如：當代中文課程"></div>
+        <div><label for="edition">版本／冊別</label><input id="edition" placeholder="例如：第二冊、修訂版"></div>
+        <div><label for="level">程度</label><select id="level"><option value="">請選擇</option><option>入門</option><option>初級</option><option>中級</option><option>中高級</option><option>高級</option><option>未標示</option></select></div>
+        <div><label for="lesson">課次／單元</label><input id="lesson" placeholder="例如：第二課、第三單元"></div>
+        <div><label for="kind">資料類型 *</label><select id="kind" required><option value="生詞">生詞</option><option value="語法點">語法點</option><option value="句型">句型</option><option value="功能／溝通任務">功能／溝通任務</option><option value="文化內容">文化內容</option><option value="其他">其他</option></select></div>
+        <div><label for="target">比對項目／關鍵詞 *</label><input id="target" required placeholder="例如：先……再……"></div>
+        <div class="full"><label for="meaning">教材中的說明／教學重點</label><textarea id="meaning" placeholder="記錄教材如何解釋這個語言點、使用情境或教學重點"></textarea></div>
+        <div class="full"><label for="examples">例句／教材原有例子</label><textarea id="examples" placeholder="可輸入多個例句，每行一個"></textarea></div>
+        <div><label for="page">頁碼</label><input id="page" placeholder="例如：P. 35–36"></div>
+        <div><label for="source">資料來源／查證方式</label><input id="source" placeholder="例如：教材紙本、教師手冊、官方網站"></div>
+        <div class="full"><label for="notes">教師備課備註</label><textarea id="notes" placeholder="例如：與另一冊內容重複、適合搭配圖片操練等"></textarea></div>
+        <div class="full"><label><input id="verified" type="checkbox" style="width:auto;margin-right:7px">已核對教材原文或可靠來源</label><div class="help">未勾選的資料會標示為「尚待查證」，避免與已確認資料混淆。</div></div>
+      </div>
+      <div class="actions"><button class="primary" type="submit" id="saveBtn">儲存資料</button><button type="button" id="resetBtn">清除欄位</button></div>
+    </form>
+  </section>
+
+  <section id="search" class="panel hidden">
+    <h2>查詢與教材比對</h2>
+    <div class="toolbar">
+      <div><label for="query">搜尋生詞、語法點或關鍵詞</label><input id="query" placeholder="例如：把字句、乾淨、先再"></div>
+      <div><label for="filterKind">資料類型</label><select id="filterKind"><option value="">全部類型</option><option>生詞</option><option>語法點</option><option>句型</option><option>功能／溝通任務</option><option>文化內容</option><option>其他</option></select></div>
+      <div><label for="filterLevel">程度</label><select id="filterLevel"><option value="">全部程度</option><option>入門</option><option>初級</option><option>中級</option><option>中高級</option><option>高級</option><option>未標示</option></select></div>
+      <button class="primary" id="searchBtn">搜尋</button>
+    </div>
+    <div class="cards" style="margin:16px 0">
+      <div class="stat"><strong id="countAll">0</strong><small>資料總筆數</small></div>
+      <div class="stat"><strong id="countBooks">0</strong><small>教材種類</small></div>
+      <div class="stat"><strong id="countVerified">0</strong><small>已查證資料</small></div>
+    </div>
+    <div id="results"></div>
+    <h3 style="margin-top:20px">比對摘要</h3>
+    <p class="help">搜尋後，系統會依教材整理目前結果，方便教師查看不同教材的課次、程度與教學內容差異。</p>
+    <div id="report">尚未產生比對摘要。</div>
+    <div class="actions"><button id="copyReport">複製比對摘要</button><button id="downloadReport">下載摘要 TXT</button></div>
+  </section>
+
+  <section id="manage" class="panel hidden">
+    <h2>資料管理</h2>
+    <p class="muted">資料存在這個瀏覽器的本機儲存空間。清除瀏覽器資料或更換裝置前，請先匯出備份。</p>
+    <div class="actions">
+      <button class="primary" id="exportJson">匯出資料備份（JSON）</button>
+      <button id="exportCsv">匯出資料表（CSV）</button>
+      <label style="display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer">匯入 JSON 備份 <input type="file" id="importJson" accept=".json,application/json" style="display:none"></label>
+      <button class="danger" id="clearAll">刪除全部資料</button>
+    </div>
+    <p id="manageStatus" class="help"></p>
+  </section>
+  <footer class="muted"><small>版本 V1.0｜獨立 HTML 工具｜不需登入、不需 API 金鑰</small></footer>
+</main>
+<script>
+const KEY='chineseTextbookCompare_v1';
+let entries=JSON.parse(localStorage.getItem(KEY)||'[]');
+let editingId=null;
+const $=id=>document.getElementById(id);
+const fields=['book','edition','level','lesson','kind','target','meaning','examples','page','source','notes','verified'];
+function persist(){localStorage.setItem(KEY,JSON.stringify(entries));refreshStats()}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function formData(){let o={};fields.forEach(k=>o[k]=k==='verified'?$(k).checked:$(k).value.trim());return o}
+function resetForm(){ $('entryForm').reset();editingId=null;$('formTitle').textContent='新增一筆教材資料';$('saveBtn').textContent='儲存資料'}
+$('entryForm').addEventListener('submit',e=>{e.preventDefault();const d=formData();if(editingId){entries=entries.map(x=>x.id===editingId?{...d,id:editingId}:x)}else{entries.push({...d,id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),created:new Date().toISOString()})}persist();resetForm();$('manageStatus').textContent='資料已儲存。';renderResults()});
+$('resetBtn').onclick=resetForm;
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['add','search','manage'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab));if(b.dataset.tab==='search'){renderResults()}});
+function refreshStats(){$('countAll').textContent=entries.length;$('countBooks').textContent=new Set(entries.map(x=>x.book)).size;$('countVerified').textContent=entries.filter(x=>x.verified).length}
+function matches(e,q){if(!q)return true;return ['book','edition','level','lesson','kind','target','meaning','examples','page','source','notes'].some(k=>(e[k]||'').toLowerCase().includes(q.toLowerCase()))}
+function renderResults(){
+ const q=$('query').value.trim(),kind=$('filterKind').value,level=$('filterLevel').value;
+ const found=entries.filter(e=>matches(e,q)&&(!kind||e.kind===kind)&&(!level||e.level===level));
+ $('results').innerHTML=found.length?found.map(e=>`<article class="record"><div class="record-top"><div><h3>${esc(e.target)} <span class="tag">${esc(e.kind)}</span></h3><strong>${esc(e.book)}</strong> ${esc(e.edition)} <span class="tag">${esc(e.level||'未標程度')}</span><span class="tag">${esc(e.lesson||'未填課次')}</span><span class="tag">${e.verified?'已查證':'尚待查證'}</span></div><div class="record-actions"><button onclick="editEntry('${e.id}')">編輯</button><button class="danger" onclick="deleteEntry('${e.id}')">刪除</button></div></div>${e.meaning?`<p><b>教學重點：</b>${esc(e.meaning)}</p>`:''}${e.examples?`<p><b>例句：</b><br>${esc(e.examples).replace(/\n/g,'<br>')}</p>`:''}<p class="muted"><small>頁碼：${esc(e.page||'未填')}｜來源：${esc(e.source||'未填')}</small></p>${e.notes?`<p><b>備註：</b>${esc(e.notes)}</p>`:''}</article>`).join(''):'<div class="empty">找不到符合條件的資料。可以新增教材紀錄，或調整搜尋關鍵詞。</div>';
+ const grouped={};found.forEach(e=>(grouped[e.book]??=[]).push(e));
+ let lines=[`教材比對摘要`,`搜尋條件：${q||'全部資料'}；類型：${kind||'全部'}；程度：${level||'全部'}`,`符合資料：${found.length} 筆`,` `];
+ Object.entries(grouped).forEach(([book,items])=>{lines.push(`【${book}】`);items.forEach(e=>lines.push(`- ${e.target}（${e.kind}／${e.level||'未標程度'}／${e.lesson||'未填課次'}／${e.page||'未填頁碼'}）${e.verified?'[已查證]':'[尚待查證]'}`,...(e.meaning?[`  教學重點：${e.meaning}`]:[]),...(e.examples?[`  例句：${e.examples.replace(/\n/g,'；')}`]:[])));lines.push('')});
+ if(!found.length)lines.push('目前沒有符合條件的資料。');
+ lines.push('提醒：比對結果僅根據教師已輸入的紀錄整理，不代表已涵蓋所有版本或全部教材內容。');
+ $('report').textContent=lines.join('\n');
+}
+window.editEntry=id=>{const e=entries.find(x=>x.id===id);if(!e)return;fields.forEach(k=>$(k).type==='checkbox'?$(k).checked=!!e[k]:$(k).value=e[k]||'');editingId=id;$('formTitle').textContent='編輯教材資料';$('saveBtn').textContent='更新資料';document.querySelector('[data-tab="add"]').click();window.scrollTo({top:0,behavior:'smooth'})};
+window.deleteEntry=id=>{if(confirm('確定刪除這筆教材資料？')){entries=entries.filter(x=>x.id!==id);persist();renderResults()}};
+$('searchBtn').onclick=renderResults;$('query').addEventListener('keydown',e=>{if(e.key==='Enter')renderResults()});$('filterKind').onchange=renderResults;$('filterLevel').onchange=renderResults;
+function download(name,content,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+$('copyReport').onclick=async()=>{try{await navigator.clipboard.writeText($('report').textContent);alert('已複製比對摘要。')}catch(e){alert('瀏覽器不允許自動複製，請手動選取摘要文字。')}};
+$('downloadReport').onclick=()=>download('教材比對摘要.txt',$('report').textContent,'text/plain;charset=utf-8');
+$('exportJson').onclick=()=>download('華語教材資料備份.json',JSON.stringify(entries,null,2),'application/json');
+$('exportCsv').onclick=()=>{const cols=fields;const csv=[cols.join(','),...entries.map(e=>cols.map(k=>'"'+String(e[k]??'').replace(/"/g,'""')+'"').join(','))].join('\r\n');download('華語教材資料.csv','\ufeff'+csv,'text/csv;charset=utf-8')};
+$('importJson').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data)||!data.every(x=>x.book&&x.target&&x.id))throw Error();if(confirm(`讀取到 ${data.length} 筆資料。要合併匯入嗎？`)){const ids=new Set(entries.map(x=>x.id));data.forEach(x=>{if(!ids.has(x.id))entries.push(x)});persist();renderResults();$('manageStatus').textContent='匯入完成。'}}catch(err){alert('檔案格式不正確，請選擇本工具匯出的 JSON 備份。')}e.target.value=''};
+$('clearAll').onclick=()=>{if(confirm('確定刪除全部教材資料？此操作無法復原，請先匯出備份。')){entries=[];persist();renderResults();$('manageStatus').textContent='已刪除全部資料。'}};
+refreshStats();renderResults();
+</script>
+</body></html>

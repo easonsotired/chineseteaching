@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工具06｜漢字拆解與記憶輔助工具</title>
+<style>
+:root{--ink:#263238;--muted:#68767c;--line:#dce4e6;--bg:#f5f8f8;--accent:#365f76;--soft:#eaf1f5;--white:#fff;--warn:#fff5df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"Noto Sans TC",sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:24px 20px}
+.wrap{max-width:1160px;margin:auto}h1{font-size:25px;margin:0 0 4px}header p{margin:0;color:var(--muted)}
+main{max-width:1160px;margin:22px auto;padding:0 18px 44px}
+.notice{padding:12px 14px;border:1px solid #ead9a8;background:var(--warn);border-radius:10px;margin-bottom:15px;font-size:13px}
+.layout{display:grid;grid-template-columns:minmax(300px,.95fr) minmax(350px,1.05fr);gap:16px;align-items:start}
+.card,.preview{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px;margin-bottom:14px}
+h2{font-size:18px;margin:0 0 13px}h3{font-size:16px;margin:15px 0 7px}
+label{display:block;font-size:13px;font-weight:650;margin:9px 0 5px}
+input,select,textarea{width:100%;border:1px solid #cbd6d9;border-radius:8px;padding:10px 11px;font:inherit;color:var(--ink);background:#fff}
+textarea{min-height:72px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.full{grid-column:1/-1}.hint,.small{font-size:12px;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 13px;font:inherit;cursor:pointer;color:var(--ink)}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+button.soft{background:var(--soft)}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.panel{display:none}.panel.active{display:block}
+.char-display{font-size:76px;line-height:1.2;text-align:center;font-family:"Noto Serif TC",serif;background:#f5f8fa;border-radius:12px;padding:12px}
+.badge{display:inline-block;background:var(--soft);border-radius:99px;padding:3px 9px;font-size:12px;margin:2px}
+.sheet{border:1px solid var(--line);border-radius:10px;padding:15px;margin-top:10px}
+.sheet p{margin:5px 0}.worksheet-line{border-bottom:1px solid #9aa7ac;min-height:28px;margin:6px 0}
+.prompt{white-space:pre-wrap;background:#f6f8f9;border:1px solid var(--line);padding:13px;border-radius:9px;font-size:13px;max-height:300px;overflow:auto}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:10px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.full{grid-column:auto}h1{font-size:21px}}
+@media print{body{background:white}header,.form-area,.no-print,.notice{display:none!important}main{margin:0;padding:0}.layout{display:block}.preview{border:0;padding:0}.panel{display:none!important}.panel.active{display:block!important}.sheet{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div style="font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.08em">AI 華語教師備課助手｜TOOL 06</div>
+<h1>漢字拆解與記憶輔助工具</h1>
+<p>整理漢字結構、部件資訊、詞語與記憶活動，製作教師備課卡及學生練習單。</p>
+</div></header>
+<main>
+<div class="notice"><b>資料正確性提醒：</b>漢字的部件、部首、字源與筆順需要依可靠字典或教材核對。本工具不會只憑字形猜測字源，也不會自動判定拆字結果；請先查證，再填入分析欄位。記憶聯想是教學輔助，不等同於文字學上的字源解釋。</div>
+<div class="layout">
+<section class="form-area">
+<div class="card">
+<h2>一、漢字基本資料</h2>
+<label for="character">目標漢字 *</label><input id="character" maxlength="2" value="休" placeholder="輸入一個漢字">
+<div class="grid">
+<div><label for="level">學習程度</label><select id="level"><option>初級</option><option>中級</option><option>中高級</option><option>高級</option></select></div>
+<div><label for="structure">字形結構</label><select id="structure"><option value="">待確認</option><option>左右結構</option><option>上下結構</option><option>左中右結構</option><option>上中下結構</option><option>半包圍結構</option><option>全包圍結構</option><option>獨體字</option><option>其他／待確認</option></select></div>
+<div><label for="radical">部首（查證後填寫）</label><input id="radical" placeholder="例如：人部"></div>
+<div><label for="strokes">總筆畫（查證後填寫）</label><input id="strokes" placeholder="例如：6"></div>
+</div>
+<label for="components">部件／拆解方式（查證後填寫）</label><textarea id="components" placeholder="例如：左側部件是……，右側部件是……；若不確定請填「待查證」。"></textarea>
+<label for="meaning">常用意思</label><textarea id="meaning" placeholder="用適合學生程度的簡單中文解釋。"></textarea>
+<label for="origin">字源或構形說明（選填，必須有可靠來源）</label><textarea id="origin" placeholder="沒有可靠資料時請留白，不要用想像補足。"></textarea>
+<label for="source">查證來源／字典／教材版本</label><input id="source" placeholder="例如：教育部《異體字字典》、教材名稱與頁碼">
+</div>
+<div class="card">
+<h2>二、詞語與記憶教學</h2>
+<label for="words">相關詞語（每行一個）</label><textarea id="words" placeholder="例如：休息\n休假\n休閒"></textarea>
+<label for="examples">例句（每行一句）</label><textarea id="examples" placeholder="例如：我累了，想休息一下。"></textarea>
+<label for="mnemonic">記憶提示／聯想故事</label><textarea id="mnemonic" placeholder="請用簡單、容易理解的方式幫助記憶，並避免把聯想說成真正字源。"></textarea>
+<label for="confusion">容易混淆的字／常見錯誤</label><textarea id="confusion" placeholder="例如：形近字、部件位置、筆畫容易寫錯的地方。"></textarea>
+<div class="grid">
+<div><label for="activity">練習形式</label><select id="activity"><option>部件辨識</option><option>字詞配對</option><option>選字填空</option><option>造詞與造句</option><option>綜合練習</option></select></div>
+<div><label for="questionCount">練習題數</label><select id="questionCount"><option>3 題</option><option selected>5 題</option><option>8 題</option><option>10 題</option></select></div>
+</div>
+<div class="actions"><button class="primary" id="generate">產生教學卡與練習單</button><button id="reset">恢復範例</button></div>
+</div>
+</section>
+
+<section class="preview">
+<div class="no-print">
+<h2>三、生成結果</h2>
+<div class="tabs">
+<button class="tab active" data-panel="teacher">教師備課卡</button>
+<button class="tab" data-panel="student">學生學習單</button>
+<button class="tab" data-panel="prompt">AI 輔助提示詞</button>
+</div>
+<div class="actions" style="margin:0 0 12px">
+<button class="soft" id="print">列印目前內容</button>
+<button class="soft" id="copy">複製目前內容</button>
+<button class="soft" id="download">下載 TXT</button>
+</div>
+</div>
+<div id="teacher" class="panel active"><div class="empty">填寫左側資料後，按「產生教學卡與練習單」。</div></div>
+<div id="student" class="panel"><div class="empty">尚未產生學生學習單。</div></div>
+<div id="prompt" class="panel"><div class="empty">尚未產生 AI 輔助提示詞。</div></div>
+</section>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const ids=['character','level','structure','radical','strokes','components','meaning','origin','source','words','examples','mnemonic','confusion','activity','questionCount'];
+let current='teacher';
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function val(id){return $(id).value.trim()}
+function lines(id){return val(id).split(/\n/).map(x=>x.trim()).filter(Boolean)}
+function data(){let d={};ids.forEach(k=>d[k]=val(k));return d}
+function buildTeacher(d){
+return `<div class="char-display">${esc(d.character)}</div><p style="text-align:center"><span class="badge">${esc(d.level)}</span><span class="badge">${esc(d.structure||'結構待確認')}</span></p>
+<div class="sheet"><h3>一、基本資料</h3><p><b>部首：</b>${esc(d.radical||'待確認')}　<b>筆畫：</b>${esc(d.strokes||'待確認')}</p><p><b>部件分析：</b>${esc(d.components||'尚未填寫，請查證後補充。')}</p><p><b>常用意思：</b>${esc(d.meaning||'尚未填寫。')}</p>${d.origin?`<p><b>字源／構形：</b>${esc(d.origin)}</p>`:''}<p><b>查證來源：</b>${esc(d.source||'尚未填寫')}</p></div>
+<div class="sheet"><h3>二、詞語與例句</h3><p><b>相關詞語：</b>${lines('words').map(esc).join('、')||'尚未填寫'}</p>${lines('examples').map(x=>`<p>・${esc(x)}</p>`).join('')||'<p>尚未填寫例句。</p>'}</div>
+<div class="sheet"><h3>三、記憶教學</h3><p><b>記憶提示：</b>${esc(d.mnemonic||'教師可引導學生觀察字形、部件位置與詞語使用。')}</p><p><b>容易混淆之處：</b>${esc(d.confusion||'尚未填寫')}</p><p class="small">注意：記憶聯想是學習策略，不應當作字源證據。</p></div>
+<div class="sheet"><h3>四、教學建議</h3><ol><li>先呈現漢字，請學生觀察字形。</li><li>依查證資料介紹部首、部件及結構。</li><li>透過相關詞語與例句理解字義。</li><li>使用記憶提示協助回想，再安排辨識與書寫練習。</li></ol></div>`;
+}
+function buildStudent(d){
+const vocab=lines('words');
+return `<h2 style="text-align:center;font-size:25px">漢字學習單</h2><div class="char-display">${esc(d.character)}</div><p><b>一、看一看</b></p><p>這個字的結構是：${esc(d.structure||'________________')}</p><p>我觀察到的部件：____________________________</p><p><b>二、認識意思</b></p><p>${esc(d.meaning||'請聽老師說明這個字的意思。')}</p><p><b>三、詞語練習</b></p>${vocab.length?vocab.map((w,i)=>`<p>${i+1}. ${esc(w)}　我知道它的意思嗎？　□知道　□還不熟</p>`).join(''):'<p>請寫出兩個含有這個字的詞語：</p><div class="worksheet-line"></div><div class="worksheet-line"></div>'}<p><b>四、例句</b></p>${lines('examples').map(x=>`<p>・${esc(x)}</p>`).join('')||'<div class="worksheet-line"></div>'}<p><b>五、我來練習</b>（${esc(d.activity)}｜${esc(d.questionCount)}）</p>${makeExercises(d).map((q,i)=>`<p>${i+1}. ${esc(q)}</p><div class="worksheet-line"></div>`).join('')}<p><b>六、我的記憶方法</b></p><div class="worksheet-line"></div><div class="worksheet-line"></div>`;
+}
+function makeExercises(d){
+const n=parseInt(d.questionCount)||5,word=lines('words'),ex=lines('examples'),out=[];
+for(let i=0;i<n;i++){
+if(d.activity==='字詞配對')out.push(`請選出一個含有「${d.character}」的詞語，並說明意思。`);
+else if(d.activity==='選字填空')out.push(`請用「${d.character}」完成一個詞語或句子。`);
+else if(d.activity==='造詞與造句')out.push(`請用「${d.character}」造一個詞語，再用這個詞語造句。`);
+else if(d.activity==='部件辨識')out.push(`請指出「${d.character}」的部件或結構（依課堂已確認的資料回答）。`);
+else out.push(i%2===0?`請說出一個含有「${d.character}」的詞語。`:`請用含有「${d.character}」的詞語說一句話。`);
+}
+return out;
+}
+function buildPrompt(d){
+return `你是一位專業的華語教師與漢字教學設計者。請協助整理漢字「${d.character}」的教學材料，對象為${d.level}學習者。\n\n教師已提供的資料：\n字形結構：${d.structure||'待確認'}\n部首：${d.radical||'待確認'}\n筆畫：${d.strokes||'待確認'}\n部件分析：${d.components||'尚未提供'}\n常用意思：${d.meaning||'尚未提供'}\n字源／構形說明：${d.origin||'未提供；不可自行推測'}\n查證來源：${d.source||'未提供'}\n相關詞語：${d.words||'未提供'}\n例句：${d.examples||'未提供'}\n記憶提示：${d.mnemonic||'請提出教學聯想，但必須標明是記憶聯想而非字源'}\n容易混淆之處：${d.confusion||'未提供'}\n\n請輸出：\n1. 適合該程度的漢字教學說明。\n2. 部首、部件、結構及筆畫資訊；若資料不足或有疑義，清楚標示「待查證」，不可編造。\n3. 常用詞語與自然例句。\n4. 一個清楚區分「文字學字源」與「記憶聯想」的記憶策略。\n5. ${d.activity}練習，共${d.questionCount}。\n6. 學生版學習單與教師參考答案。\n\n請使用繁體中文，內容清楚、適合華語課堂。不要把猜測當成事實，也不要將部件聯想說成真正字源。`;
+}
+function generate(){
+if(!val('character')){alert('請先輸入目標漢字。');return}
+const d=data();
+$('teacher').innerHTML=buildTeacher(d);
+$('student').innerHTML=buildStudent(d);
+$('prompt').innerHTML=`<div class="prompt" contenteditable="true">${esc(buildPrompt(d))}</div><p class="small">這是一段可複製給 ChatGPT 等 AI 使用的提示詞；本 HTML 不會自行連接 AI 服務。</p>`;
+}
+$('generate').onclick=generate;
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{current=b.dataset.panel;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===current))});
+function plain(){return $(current).innerText}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(plain());alert('已複製目前內容。')}catch(e){alert('請手動選取並複製內容。')}};
+$('download').onclick=()=>{let blob=new Blob([plain()],{type:'text/plain;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`漢字${val('character')||'教學'}_${current}.txt`;a.click();URL.revokeObjectURL(a.href)};
+$('print').onclick=()=>window.print();
+$('reset').onclick=()=>{if(!confirm('確定恢復範例資料？'))return;$('character').value='休';$('level').value='初級';$('structure').value='左右結構';$('radical').value='人部';$('strokes').value='6';$('components').value='請依字典資料確認部件分析。';$('meaning').value='休息、停止工作或活動。';$('origin').value='';$('source').value='示範資料，部件與字源請再核對';$('words').value='休息\\n休假\\n休閒';$('examples').value='我累了，想休息一下。\\n星期天我不用上班，可以休息。';$('mnemonic').value='可用「休息」的生活情境幫助記憶；這是情境聯想，不是字源說明。';$('confusion').value='請依學生常見錯誤補充。';$('activity').value='部件辨識';$('questionCount').value='5';['teacher','student','prompt'].forEach(id=>$(id).innerHTML='<div class="empty">資料已恢復，請重新產生內容。</div>')};
+</script>
+</body>
+</html>

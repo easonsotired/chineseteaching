@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生詞示意表徵圖／影片生成器｜AI 華語教師備課助手</title>
+<style>
+:root{--ink:#263238;--muted:#66747a;--line:#dce4e5;--bg:#f4f7f6;--card:#fff;--accent:#286b68;--soft:#e7f1ef;--gold:#fff7e7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;line-height:1.6}
+header{background:#fff;border-bottom:1px solid var(--line);padding:24px max(20px,calc((100% - 1160px)/2))}
+.tag{font-size:12px;color:var(--accent);font-weight:750;letter-spacing:.08em}h1{font-size:25px;margin:5px 0}header p{margin:0;color:var(--muted);font-size:14px}
+main{max-width:1160px;margin:24px auto;padding:0 18px 45px;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.9fr);gap:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+h2{font-size:17px;margin:0 0 14px}h3{font-size:14px;margin:15px 0 7px}
+.field{margin-bottom:13px}label{display:block;font-size:13px;font-weight:650;margin-bottom:5px}
+input,select,textarea{width:100%;border:1px solid #cbd6d7;border-radius:8px;padding:10px 11px;font:inherit;font-size:14px;background:white;color:var(--ink)}
+textarea{min-height:85px;resize:vertical}input:focus,select:focus,textarea:focus{outline:2px solid #b8d8d3;border-color:var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hint,.small{font-size:12px;color:var(--muted)}
+.checks{display:flex;flex-wrap:wrap;gap:8px}.check{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:13px;font-weight:500}.check input{width:auto;margin:0}
+button{border:0;border-radius:8px;padding:10px 14px;font:inherit;font-size:14px;font-weight:650;cursor:pointer}.primary{background:var(--accent);color:white}.secondary{background:var(--soft);color:var(--accent)}.ghost{background:#f0f3f3;color:#445257}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.result{border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0;background:#fcfdfd}.result h3{margin:0 0 7px}.result p{margin:5px 0;font-size:14px}
+.output{white-space:pre-wrap;line-height:1.7;font-size:14px;min-height:180px}.output[contenteditable=true]{outline:1px dashed #9bbdb8;padding:12px;border-radius:8px;background:#fbfdfc}
+.pill{display:inline-block;background:var(--soft);color:var(--accent);padding:3px 9px;border-radius:30px;font-size:12px;font-weight:700}
+.notice{background:var(--gold);color:#765a21;border-radius:9px;padding:10px 12px;font-size:12px;margin-top:12px}
+.sticky{position:sticky;top:15px;align-self:start}
+@media(max-width:850px){main{grid-template-columns:1fr}.sticky{position:static}}@media(max-width:560px){.grid2{grid-template-columns:1fr}header{padding:20px}h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="tag">AI 華語教師備課助手 · TOOL 03</div>
+ <h1>生詞示意表徵圖／影片生成器</h1>
+ <p>輸入生詞與例句，判斷適合用靜態圖片或動態影片教學，並產生可直接使用的生成提示詞。</p>
+</header>
+<main>
+<section>
+ <div class="panel">
+  <h2>一、輸入教學內容</h2>
+  <div class="field"><label for="word">目標生詞 *</label><input id="word" placeholder="例如：趕快、整理、排隊、方便"></div>
+  <div class="field"><label for="sentence">例句或目標語境 *</label><textarea id="sentence" placeholder="例如：快要上課了，我們趕快回教室。"></textarea><div class="hint">請提供完整例句，讓系統依照實際語意設計畫面。</div></div>
+  <div class="grid2">
+   <div class="field"><label for="level">學習者程度</label><select id="level"><option>初級</option><option selected>中級</option><option>高級</option><option>混合程度</option></select></div>
+   <div class="field"><label for="audience">學習者背景</label><input id="audience" placeholder="例如：成人華語學習者"></div>
+   <div class="field"><label for="scene">希望呈現的場景</label><input id="scene" placeholder="例如：學校、捷運站、家中"></div>
+   <div class="field"><label for="style">視覺風格</label><select id="style"><option selected>寫實生活情境</option><option>簡潔扁平插畫</option><option>溫暖繪本插畫</option><option>簡約教學示意圖</option><option>教師自訂</option></select></div>
+  </div>
+  <div class="field" id="customStyleWrap" hidden><label for="customStyle">自訂視覺風格</label><input id="customStyle" placeholder="請描述希望的風格"></div>
+  <div class="field"><label for="focus">教學希望學生看懂的重點</label><textarea id="focus" placeholder="例如：看出人物因為時間快到了，所以加快動作。若留白，系統會依照例句判斷。"></textarea></div>
+  <div class="field"><label>生成需求</label><div class="checks">
+   <label class="check"><input type="checkbox" id="wantImage" checked>圖片提示詞</label>
+   <label class="check"><input type="checkbox" id="wantVideo" checked>影片提示詞</label>
+   <label class="check"><input type="checkbox" id="wantAnalysis" checked>適用性分析</label>
+  </div></div>
+ </div>
+ <div class="panel">
+  <h2>二、生成規格</h2>
+  <div class="grid2">
+   <div class="field"><label for="ratio">圖片比例</label><select id="ratio"><option>16:9 橫式</option><option>1:1 正方形</option><option>4:3 橫式</option><option>9:16 直式</option></select></div>
+   <div class="field"><label for="duration">影片長度</label><select id="duration"><option>約 5 秒</option><option selected>約 8 秒</option><option>約 10 秒</option><option>約 15 秒</option></select></div>
+  </div>
+  <div class="field"><label for="extra">其他畫面要求（選填）</label><textarea id="extra" placeholder="例如：人物外觀前後一致、背景簡單、鏡頭固定、不要出現品牌標誌。"></textarea></div>
+  <div class="actions"><button class="primary" id="generate">分析並生成提示詞</button><button class="ghost" id="clear">清空</button></div>
+  <div class="notice">本工具會依照文字線索提供教學設計建議，不會自動呼叫圖片或影片生成服務。生成提示詞後，請複製到你使用的 AI 圖片／影片工具。</div>
+ </div>
+</section>
+<aside class="sticky">
+ <div class="panel">
+  <h2>三、適用性判斷</h2>
+  <div id="analysis" class="small">填寫生詞與例句後，按「分析並生成提示詞」，這裡會顯示圖片／影片的適用性與判斷理由。</div>
+  <div class="result" id="recommendation" hidden></div>
+ </div>
+ <div class="panel">
+  <h2>四、生成提示詞</h2>
+  <div class="small">結果可直接編輯、複製或下載。</div>
+  <div class="actions"><button class="secondary" id="copy">複製全部</button><button class="secondary" id="download">下載 TXT</button></div>
+  <div id="output" class="output" contenteditable="true" spellcheck="false" style="margin-top:12px">尚未生成。請先完成左側資料。</div>
+ </div>
+</aside>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$("style").addEventListener("change",()=>{$("customStyleWrap").hidden=$("style").value!=="教師自訂";});
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function get(id, fallback="（未提供）"){return $(id).value.trim()||fallback;}
+function judge(word,sentence){
+ const text=word+" "+sentence;
+ const motion=/(走|跑|跳|拿|放|打開|關上|穿|脫|倒|切|煮|洗|刷|寫|畫|搬|整理|排隊|搭|上車|下車|轉身|移動|變成|變得|開始|停止|先.*再|一邊.*一邊|正在|趕快|追|飛|流|落下|成長|變化|過程|步驟)/.test(text);
+ const state=/(漂亮|乾淨|髒|累|餓|渴|生氣|開心|難過|高|矮|大|小|多|少|安靜|熱鬧|方便|重要|危險|相同|不同|附近|旁邊|裡面|外面|上面|下面|以前|以後|結果|樣子|狀態)/.test(text);
+ const abstract=/(可能|應該|如果|雖然|但是|因為|所以|即使|除非|想念|希望|認為|決定|習慣|經驗|原因|目的|意見|規定|文化|感覺|打算)/.test(text);
+ let imageScore=3,videoScore=2,reasons=[];
+ if(state){imageScore+=2;reasons.push("語意包含狀態、特徵或位置關係，單張畫面通常能清楚呈現。");}
+ if(motion){videoScore+=3;imageScore+=1;reasons.push("例句或生詞帶有動作、順序或變化，動態畫面有助於呈現過程。");}
+ if(abstract){imageScore-=1;videoScore+=1;reasons.push("語意較抽象，單靠物件圖片可能不足，建議加入人物表情、情境脈絡或前後事件。");}
+ if(!state&&!motion&&!abstract)reasons.push("目前線索較少，建議以具體生活場景呈現詞義，並避免只畫出字面物件。");
+ if(sentence.length>32){videoScore+=1;reasons.push("例句包含較完整的情境資訊，可考慮用短片呈現事件脈絡。");}
+ const image=imageScore>=3,video=videoScore>=4;
+ let choice=image&&video?"圖片與影片皆適合，可先用圖片建立詞義，再用短片呈現情境。":video?"較適合影片：語意重點涉及動作或事件發展。":image?"較適合圖片：語意重點可由單一清楚畫面呈現。":"建議先補充具體例句或情境，再決定視覺形式。";
+ return {image,video,reasons,choice,abstract,motion,state};
+}
+function build(){
+ const word=get("word"),sentence=get("sentence"),style=$("style").value==="教師自訂"?get("customStyle","自然、簡潔的教學視覺風格"):$("style").value;
+ const scene=get("scene","依例句選擇最自然的日常生活場景");
+ const focus=get("focus","忠實呈現目標生詞在例句中的語意與使用情境");
+ const j=judge(word,sentence);
+ const imagePrompt=`請生成一張華語教學用示意圖，協助${get("level")}學習者理解生詞「${word}」在例句「${sentence}」中的意思。
+視覺風格：${style}。
+場景：${scene}。
+教學重點：${focus}。
+請先分析例句語意，再安排必要的人物、物件、動作、表情與環境。畫面應讓學習者不依靠文字也能理解例句所表達的意思。構圖簡潔、主體明確、背景不雜亂；人物與物件比例自然，前後關係合理。若例句描述動作，請選擇最能代表該動作的關鍵瞬間；若描述狀態、位置或特徵，請清楚呈現其差異或關係。
+${get("extra","人物、物件與場景保持一致，避免加入無關細節。")}
+圖片規格：${get("ratio")}。
+禁止事項：圖片中不要出現任何文字、字幕、標籤、對話框、注音、拼音、浮水印或標誌；不要加入會改變例句意思的動作或物件；不要用抽象符號取代具體情境。`;
+ const videoPrompt=`請製作一段華語教學用短影片，協助${get("level")}學習者理解生詞「${word}」在例句「${sentence}」中的意思。
+視覺風格：${style}。
+場景：${scene}。
+教學重點：${focus}。
+影片長度：${get("duration")}。
+請以清楚、自然、容易辨識的生活情境呈現語意。先確立人物、物件、場景，再安排符合例句的動作與事件發展。動作順序必須合理，人物外觀、服裝、物件及場景在每個鏡頭保持一致。鏡頭以穩定、中景或必要的特寫為主，不要快速切換，不要加入與目標語意無關的情節。結尾停留在能看懂語意的畫面。
+${get("extra","保持人物與物件一致，背景簡潔，動作自然。")}
+禁止事項：不要字幕、文字、標籤、對話框、拼音、浮水印或標誌；不可添加會改變例句意思的事件。`;
+ let result=`生詞：${word}\n例句：${sentence}\n學習程度：${get("level")}\n\n`;
+ if($("wantAnalysis").checked)result+=`【一、適用性分析】\n${j.choice}\n${j.reasons.map((r,i)=>`${i+1}. ${r}`).join("\n")}\n\n教學提醒：請檢查畫面是否呈現例句真正要表達的語意，而非只呈現生詞的一個表面聯想。\n\n`;
+ if($("wantImage").checked)result+=`【二、圖片生成提示詞】\n${imagePrompt}\n\n`;
+ if($("wantVideo").checked)result+=`【三、影片生成提示詞】\n${videoPrompt}\n\n`;
+ result+=`【四、教師檢查重點】\n□ 圖像／影片是否忠實呈現例句語意？\n□ 人物、物件、動作與場景是否清楚？\n□ 是否避免不必要或容易誤導的細節？\n□ 是否符合${get("level")}學習者的理解程度？\n□ 學生能否看完畫面後說出或理解目標生詞？`;
+ return {j,result,imagePrompt,videoPrompt};
+}
+$("generate").onclick=()=>{
+ if(!$("word").value.trim()||!$("sentence").value.trim()){alert("請填寫目標生詞與例句或目標語境。");return;}
+ if(!$("wantImage").checked&&!$("wantVideo").checked&&!$("wantAnalysis").checked){alert("請至少選擇一項生成需求。");return;}
+ const data=build(),j=data.j;
+ $("analysis").innerHTML=`<p><strong>語意線索：</strong>${j.motion?"包含動作／事件。 ":""}${j.state?"包含狀態／特徵。 ":""}${j.abstract?"含有較抽象的語意。":""}</p><p>${esc(j.choice)}</p>`;
+ $("recommendation").hidden=false;
+ $("recommendation").innerHTML=`<h3>建議呈現方式</h3><p>${j.image?'<span class="pill">圖片適合</span>': '<span class="pill">圖片需補強</span>'}　${j.video?'<span class="pill">影片適合</span>':'<span class="pill">影片非必要</span>'}</p><p>${esc(j.choice)}</p>`;
+ $("output").textContent=data.result;
+};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("output").innerText);$("copy").textContent="已複製！";setTimeout(()=>$("copy").textContent="複製全部",1400);}catch(e){const r=document.createRange();r.selectNodeContents($("output"));const s=getSelection();s.removeAllRanges();s.addRange(r);alert("已選取內容，請按 Ctrl+C 複製。");}};
+$("download").onclick=()=>{const b=new Blob(["\ufeff"+$("output").innerText],{type:"text/plain;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="生詞示意圖影片生成提示詞.txt";a.click();URL.revokeObjectURL(a.href);};
+$("clear").onclick=()=>{["word","sentence","audience","scene","customStyle","focus","extra"].forEach(id=>$(id).value="");$("level").value="中級";$("style").value="寫實生活情境";$("customStyleWrap").hidden=true;$("ratio").value="16:9 橫式";$("duration").value="約 8 秒";$("wantImage").checked=true;$("wantVideo").checked=true;$("wantAnalysis").checked=true;$("analysis").textContent="填寫生詞與例句後，按「分析並生成提示詞」。";$("recommendation").hidden=true;$("output").textContent="尚未生成。請先完成左側資料。";};
+</script>
+</body>
+</html>
