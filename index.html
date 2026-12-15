@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="整合華語教師備課、教材設計與學習分析工具的教學資源平台。">
+  <title>華語教學備課工具箱｜整合首頁</title>
+  <style>
+    :root {
+      --ink: #203047;
+      --muted: #68788d;
+      --brand: #285b82;
+      --brand-dark: #1c4262;
+      --accent: #d9a85b;
+      --paper: #f5f7fa;
+      --line: #e2e8ef;
+      --white: #ffffff;
+      --shadow: 0 12px 30px rgba(28, 55, 80, .07);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(217,168,91,.13), transparent 27rem),
+        linear-gradient(180deg, #f8fafc 0%, #f1f5f8 100%);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .page { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .hero { padding: 66px 0 42px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--brand); font-size: 12px; font-weight: 800;
+      letter-spacing: .16em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 25px; height: 2px; background: var(--accent); }
+    h1 { margin: 15px 0 12px; font-size: clamp(32px, 5vw, 48px); line-height: 1.2; letter-spacing: .02em; }
+    .hero p { max-width: 720px; margin: 0; color: var(--muted); font-size: 16px; }
+    .hero-bottom {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+      margin-top: 26px;
+    }
+    .stat {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px;
+      background: rgba(255,255,255,.78); color: #52647a; font-size: 13px;
+    }
+    .stat strong { color: var(--brand-dark); font-size: 15px; }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: end;
+      gap: 16px; margin: 14px 0 18px;
+    }
+    .section-head h2 { margin: 0; font-size: 22px; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 13px; }
+    .tool-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .tool-card {
+      min-height: 245px; display: flex; flex-direction: column;
+      padding: 22px; border: 1px solid var(--line); border-radius: 18px;
+      background: var(--white); text-decoration: none; box-shadow: var(--shadow);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .tool-card:hover { transform: translateY(-4px); border-color: #b9cad9; box-shadow: 0 18px 34px rgba(28,55,80,.12); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .tool-icon {
+      width: 48px; height: 48px; display: grid; place-items: center;
+      border-radius: 14px; background: #edf3f7; font-size: 24px;
+    }
+    .tool-number { color: #8a98a8; font-size: 11px; font-weight: 800; letter-spacing: .12em; }
+    .tool-tag {
+      align-self: flex-start; padding: 3px 9px; border-radius: 999px;
+      background: #f4f0e8; color: #8a6936; font-size: 11px; font-weight: 700;
+    }
+    .tool-card h2 { margin: 10px 0 7px; font-size: 17px; line-height: 1.45; }
+    .tool-card p { margin: 0 0 18px; color: var(--muted); font-size: 13px; }
+    .card-link { margin-top: auto; color: var(--brand); font-size: 13px; font-weight: 800; }
+    .card-link span { display: inline-block; margin-left: 4px; transition: transform .18s ease; }
+    .tool-card:hover .card-link span { transform: translate(3px,-2px); }
+    .note {
+      display: flex; gap: 13px; align-items: flex-start;
+      margin: 28px 0 54px; padding: 18px 20px;
+      border: 1px solid #e6dfd2; border-radius: 15px; background: #fbf8f2;
+    }
+    .note-icon { font-size: 20px; }
+    .note strong { display: block; margin-bottom: 3px; font-size: 14px; }
+    .note p { margin: 0; color: #716b60; font-size: 12px; }
+    footer { padding: 20px 0 32px; border-top: 1px solid var(--line); color: #8995a3; text-align: center; font-size: 12px; }
+    @media (max-width: 850px) { .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) {
+      .page { width: min(100% - 28px, 480px); }
+      .hero { padding: 44px 0 30px; }
+      .tool-grid { grid-template-columns: 1fr; gap: 13px; }
+      .tool-card { min-height: 0; padding: 19px; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 5px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="eyebrow">Chinese Teaching Toolkit</div>
+      <h1>華語教學備課工具箱</h1>
+      <p>整合華語教學所需的教材規劃、活動設計、漢字學習與學習分析工具。選擇下方工具，即可進入個別應用程式開始使用。</p>
+      <div class="hero-bottom">
+        <span class="stat"><strong>08</strong> 個獨立教學工具</span>
+        <span class="stat">備課規劃・教材設計・學習輔助</span>
+      </div>
+    </header>
+
+    <section aria-labelledby="tools-title">
+      <div class="section-head">
+        <h2 id="tools-title">工具總覽</h2>
+        <p>點選卡片即可開啟對應工具</p>
+      </div>
+      <div class="tool-grid">
+        
+      <a class="tool-card" href="vocabulary_presentation_prompt_generator.html">
+        <div class="card-top">
+          <span class="tool-icon" aria-hidden="true">📝</span>
+          <span class="tool-number">TOOL 01</span>
+        </div>
+        <span class="tool-tag">生詞教學</span>
+        <h2>生詞簡報製作提示詞生成器</h2>
+        <p>將生詞資料、學習程度與教學目標整理成簡報製作提示詞，協助規劃生詞教學內容。</p>
+        <span class="card-link">開啟工具 <span aria-hidden="true">↗</span></span>
+      </a>
+    
+
+      <a class="tool-card" href="grammar_presentation_prompt_generator.html">
+        <div class="card-top">
+          <span class="tool-icon" aria-hidden="true">📚</span>
+          <span class="tool-number">TOOL 02</span>
+        </div>
+        <span class="tool-tag">語法教學</span>
+        <h2>語法點簡報製作提示詞生成器</h2>
+        <p>依照語法形式、例句與教學流程，整理語法簡報的內容架構與 AI 製作提示詞。</p>
+        <span class="card-link">開啟工具 <span aria-hidden="true">↗</span></span>
+      </a>
+    
+
+      <a class="tool-card" href="vocabulary_visual_prompt_generator.html">
+        <div class="card-top">
+          <span class="tool-icon" aria-hidden="true">🎨</span>
+          <span class="tool-number">TOOL 03</span>
+        </div>
+        <span class="tool-tag">視覺教材</span>
+        <h2>生詞示意表徵圖／影片生成器</h2>
+        <p>將生詞與情境轉換成圖片或影片生成提示詞，協助教師製作視覺化教學素材。</p>
+        <span class="card-link">開啟工具 <span aria-hidden="true">↗</span></span>
+      </a>
+    
+
+      <a class="tool-card" href="textbook_comparison_database.html">
+        <div class="card-top">
+          <span class="tool-icon" aria-hidden="true">🗂️</span>
+          <span class="tool-number">TOOL 04</span>
+        </div>
+        <span class="tool-tag">教材管理</span>
+        <h2>華語教材比對資料庫</h2>
+        <p>整理、查詢與比對華語教材中的生詞、語法、例句及相關教材資訊。</p>
+        <span class="card-link">開啟工具 <span aria-hidden="true">↗</span></span>
+      </a>
+    
+
+      <a class="tool-card" href="information_gap_worksheet_generator.html">
+        <div class="card-top">
+          <span class="tool-icon" aria-hidden="true">🗣️</span>
+          <span class="tool-number">TOOL 05</span>
+        </div>
+        <span class="tool-tag">互動活動</span>
+        <h2>Information Gap 資訊差工作單生成器</h2>
+        <p>設定活動主題與溝通目標，產生學生 A、學生 B 工作單及教師參考內容。</p>
+        <span class="card-link">開啟工具 <span aria-hidden="true">↗</span></span>
+      </a>
+    
+
+      <a class="tool-card" href="chinese_character_decomposition_memory_tool.html">
+        <div class="card-top">
+          <span class="tool-icon" aria-hidden="true">🈶</span>
+          <span class="tool-number">TOOL 06</span>
+        </div>
+        <span class="tool-tag">漢字教學</span>
+        <h2>漢字拆解與記憶輔助工具</h2>
+        <p>透過漢字基本資料、詞語與記憶教學內容，協助設計漢字學習素材與練習。</p>
+        <span class="card-link">開啟工具 <span aria-hidden="true">↗</span></span>
+      </a>
+    
+
+      <a class="tool-card" href="chinese_listening_material_generator.html">
+        <div class="card-top">
+          <span class="tool-icon" aria-hidden="true">🎧</span>
+          <span class="tool-number">TOOL 07</span>
+        </div>
+        <span class="tool-tag">聽力教學</span>
+        <h2>華語聽力教材生成器</h2>
+        <p>設定學習程度、聽力主題與教材需求，整理聽力逐字稿、理解活動及相關教學內容的生成提示詞。</p>
+        <span class="card-link">開啟工具 <span aria-hidden="true">↗</span></span>
+      </a>
+    
+
+      <a class="tool-card" href="chinese_learner_error_analysis_tool.html">
+        <div class="card-top">
+          <span class="tool-icon" aria-hidden="true">🔎</span>
+          <span class="tool-number">TOOL 08</span>
+        </div>
+        <span class="tool-tag">學習診斷</span>
+        <h2>華語學習者偏誤分析與補救工具</h2>
+        <p>輸入學習者的語言表現，整理可能的偏誤、修正建議與後續補救練習方向。</p>
+        <span class="card-link">開啟工具 <span aria-hidden="true">↗</span></span>
+      </a>
+    
+      </div>
+    </section>
+
+    <aside class="note">
+      <div class="note-icon" aria-hidden="true">💡</div>
+      <div>
+        <strong>使用說明</strong>
+        <p>本首頁為各項華語教學工具的入口。各工具以獨立 HTML 檔案運作，請將首頁與八個工具檔案放在同一個資料夾，並一併上傳至 GitHub Repository，以確保連結正常。</p>
+      </div>
+    </aside>
+
+    <footer>華語教學備課工具箱｜教學資源整合平台</footer>
+  </main>
+</body>
+</html>
